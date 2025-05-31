@@ -80,46 +80,47 @@ Which will yield a plot like this:
 
 ## More complex config examples
 
-Now, let's say we want to benchmark multi-GPU configurations.
-In order to run any LLM inference server with multiple GPUs, you will likely want to set the server's [tensor parallelism](https://huggingface.co/docs/text-generation-inference/en/conceptual/tensor_parallelism), which needs to be passed as a command-line argument.
+Models with 8 billion parameters are getting pretty small these days, so now, let's say we want to use multiple GPUs to benchmark Llama-3.1-70B.
+To run any LLM inference server with multiple GPUs, you will likely want to set the server's [tensor parallelism](https://huggingface.co/docs/text-generation-inference/en/conceptual/tensor_parallelism), which needs to be passed as a command-line argument.
 Stopwatch supports passing arguments to each LLM server on startup.
-For example, if you wanted to benchmark a 4xL40S configuration on vLLM, you can set it up like this:
+For example, if you wanted to benchmark a 8xH100 configuration with vLLM, you can set it up like this:
 
 ```yaml
-id: llama3-l40sx4-vllm
+id: llama3-8xh100-vllm
 base_config:
-  model: meta-llama/Llama-3.1-8B-Instruct
-  region: us-ashburn-1
+  model: meta-llama/Llama-3.1-70B-Instruct
+  region: us-chicago-1
   llm_server_type: vllm
   data: prompt_tokens=1024,output_tokens=128
-  gpu: L40S:4
+  gpu: H100:8
   llm_server_config:
-    extra_args: ["--tensor-parallel-size", "4"]
+    extra_args: ["--tensor-parallel-size", "8"]
 ```
 
-![Llama-3.1-8B L40S:4 benchmarking results](/configs/tutorial/llama3-l40sx4-vllm-screenshot.png)
+![Llama-3.1-70B 8xH100 benchmarking results](/configs/tutorial/llama3-8xh100-vllm-screenshot.png)
 
-However, if you wanted to now compare the performance of vLLM, SGLang, and TensorRT-LLM, you'll run into a problem: SGLang and TensorRT-LLM don't use the `--tensor-parallel-size` command-line argument in this way.
+However, if you now want to compare the performance of vLLM, SGLang, and TensorRT-LLM, you'll run into a problem: SGLang and TensorRT-LLM don't use the `--tensor-parallel-size` command-line argument in this way.
 You'll now need to define the configurations for each server individually, each of which will inherit from your `base_config`.
+This is handled for you in TensorRT-LLM, which is generally more difficult to configure.
 
 ```yaml
-id: llama3-l40sx4
+id: llama3-8xh100
 base_config:
-  model: meta-llama/Llama-3.1-8B-Instruct
-  region: us-ashburn-1
+  model: meta-llama/Llama-3.1-70B-Instruct
+  region: us-chicago-1
   data: prompt_tokens=1024,output_tokens=128
-  gpu: L40S:4
+  gpu: H100:8
 configs:
   - llm_server_type: vllm
     llm_server_config:
-      extra_args: ["--tensor-parallel-size", "4"]
+      extra_args: ["--tensor-parallel-size", "8"]
   - llm_server_type: sglang
     llm_server_config:
-      extra_args: ["--tp", "4"]
+      extra_args: ["--tp", "8"]
   - llm_server_type: tensorrt-llm
 ```
 
-![Llama-3.1-8B L40S:4 vLLM vs. SGLang vs. TensorRT-LLM benchmarking results](/configs/tutorial/llama3-l40sx4-screenshot.png)
+![Llama-3.1-70B 8xH100 vLLM vs. SGLang vs. TensorRT-LLM benchmarking results](/configs/tutorial/llama3-8xh100-screenshot.png)
 
 You now know everything you need to know to start writing Stopwatch configs!
 Check out the configs in the [`configs`](/configs) directory for more examples of how you can tune vLLM, SGLang, and TensorRT-LLM, and please write an issue, submit a pull request, or send us an email if you have any questions.
