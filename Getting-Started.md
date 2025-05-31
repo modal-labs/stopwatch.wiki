@@ -39,7 +39,8 @@ And you should see a plot like this, which you can adjust using the dropdowns at
 While the plots look nice, running a single benchmark is pretty boring: Stopwatch's strength lies in its ability to run many benchmarks at the same time.
 For example, we might want to compare the performance of vLLM and SGLang.
 Rather than writing out two separate benchmark configs, we can instead swap out the `llm_server_type` parameter for a list, which Stopwatch will iterate over.
-For example:
+If any of the benchmarks you've defined have been run before, Stopwatch will cache the results and apply them toward the results of this config.
+So if you ran the vLLM config above, the following command will run experiments with SGLang, but your results files will contain the results from both the vLLM and SGLang experiments:
 
 ```yaml
 id: llama3-vllm-sglang
