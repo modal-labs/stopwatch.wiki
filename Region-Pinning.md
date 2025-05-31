@@ -46,4 +46,4 @@ If you try to veer outside of these recommended defaults, you may see an error m
 ValueError: Unsupported configuration: vllm v0.9.0 H100 us-east-1
 ```
 
-See the [Unsupported Configuration Error](https://github.com/modal-labs/stopwatch/wiki/Unsupported-Configuration-Error) document to learn how to deal with this.
+See [Unsupported Configuration Error](https://github.com/modal-labs/stopwatch/wiki/Unsupported-Configuration-Error) to learn how to deal with this.
