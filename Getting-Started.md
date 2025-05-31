@@ -120,5 +120,5 @@ configs:
 
 ![Llama-3.1-8B L40S:4 vLLM vs. SGLang vs. TensorRT-LLM benchmarking results](/configs/tutorial/llama3-l40sx4-screenshot.png)
 
-You now know everything you need to know to write Stopwatch configs!
+You now know everything you need to know to start writing Stopwatch configs!
 Check out the configs in the [`configs`](/configs) directory for more examples of how you can tune vLLM, SGLang, and TensorRT-LLM, and please write an issue, submit a pull request, or send us an email if you have any questions.
