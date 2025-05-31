@@ -32,7 +32,7 @@ https://YOUR-ACCOUNT-NAME--datasette.modal.run/stopwatch/-/query?sql=select+*+fr
 
 And you should see a plot like this, which you can adjust using the dropdowns at the bottom:
 
-![Llama-3.1-8B benchmark results](/configs/tutorial/llama3-screenshot.png)
+![Llama-3.1-8B benchmark results](/configs/getting-started/llama3-screenshot.png)
 
 ## Benchmarking many configs at once
 
@@ -54,7 +54,7 @@ base_config:
   gpu: H100
 ```
 
-![Llama-3.1-8B vLLM vs. SGLang benchmark results](/configs/tutorial/llama3-vllm-sglang-screenshot.png)
+![Llama-3.1-8B vLLM vs. SGLang benchmark results](/configs/getting-started/llama3-vllm-sglang-screenshot.png)
 
 Now, let's say we also want to compare the performance of different data distributions with each server.
 If we provide Stopwatch with multiple lists, it will iterate over all combinations of each value in each list.
@@ -76,7 +76,7 @@ base_config:
 
 Which will yield a plot like this:
 
-![Llama-3.1-8B data config benchmark results](/configs/tutorial/llama3-data-configs.png)
+![Llama-3.1-8B data config benchmark results](/configs/getting-started/llama3-data-configs.png)
 
 ## More complex config examples
 
@@ -97,7 +97,7 @@ base_config:
     extra_args: ["--tensor-parallel-size", "8"]
 ```
 
-![Llama-3.1-70B 8xH100 benchmarking results](/configs/tutorial/llama3-8xh100-vllm-screenshot.png)
+![Llama-3.1-70B 8xH100 benchmarking results](/configs/getting-started/llama3-8xh100-vllm-screenshot.png)
 
 However, if you now want to compare the performance of vLLM, SGLang, and TensorRT-LLM, you'll run into a problem: SGLang and TensorRT-LLM don't use the `--tensor-parallel-size` command-line argument in this way.
 You'll now need to define the configurations for each server individually, each of which will inherit from your `base_config`.
@@ -120,7 +120,7 @@ configs:
   - llm_server_type: tensorrt-llm
 ```
 
-![Llama-3.1-70B 8xH100 vLLM vs. SGLang vs. TensorRT-LLM benchmarking results](/configs/tutorial/llama3-8xh100-screenshot.png)
+![Llama-3.1-70B 8xH100 vLLM vs. SGLang vs. TensorRT-LLM benchmarking results](/configs/getting-started/llama3-8xh100-screenshot.png)
 
 You now know everything you need to know to start writing Stopwatch configs!
 Check out the configs in the [`configs`](/configs) directory for more examples of how you can tune vLLM, SGLang, and TensorRT-LLM, and please write an issue, submit a pull request, or send us an email if you have any questions.
