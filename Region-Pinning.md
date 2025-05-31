@@ -46,28 +46,4 @@ If you try to veer outside of these recommended defaults, you may see an error m
 ValueError: Unsupported configuration: vllm v0.9.0 H100 us-east-1
 ```
 
-This error is telling you that there is no class defined that will run vLLM on an H100 GPU in `us-east-1`.
-You will need to create this class by adding the following code to `vllm_runner.py` (you can also do this in `sglang_runner.py` and `tensorrt_llm_runner.py` to benchmark those frameworks, or in `run_benchmark.py` to change the client region):
-
-```python
-@vllm_cls(gpu="H100!", region="us-east-1")
-class vLLM_H100_USEAST1(vLLMBase):
-    model: str = modal.parameter()
-    caller_id: str = modal.parameter(default="")
-    server_config: str = modal.parameter(default="{}")
-```
-
-The lines defining `model`, `caller_id`, and `server_config` are necessary.
-The name of the class may be whatever you want, and you may change various things about the server (e.g. CPU cores, memory) by passing additional parameters to `vllm_cls`, which are documented here.
-Finally, you will need to add this class to the lookup table at the bottom of the file, as follows:
-
-```python
-vllm_classes = {
-    ...
-    "H100": {
-        "us-chicago-1": vLLM_H100,
-        "us-east-1": vLLM_H100_USEAST1,
-    },
-    ...
-}
-```
+See the [Unsupported Configuration Error](https://github.com/modal-labs/stopwatch/wiki/Unsupported-Configuration-Error) document to learn how to deal with this.
