@@ -76,7 +76,7 @@ base_config:
 
 Which will yield a plot like this:
 
-![Llama-3.1-8B data config benchmark results](/configs/getting-started/llama3-data-configs.png)
+![Llama-3.1-8B data config benchmark results](/configs/getting-started/llama3-data-configs-screenshot.png)
 
 ## More complex config examples
 
