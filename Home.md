@@ -1,1 +1,2 @@
-Welcome to the stopwatch wiki!
+The contents of this wiki have been moved to the `big-benchmark` repo's wiki.
+[Check it out](https://github.com/modal-labs/big-benchmark/wiki/Getting-Started) if you would like to use Stopwatch to benchmark many LLMs under many different configurations, as we do in the [LLM Engineer's Almanac](https://modal.com/llm-almanac/advisor).
